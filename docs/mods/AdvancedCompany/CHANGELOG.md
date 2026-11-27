@@ -1,3 +1,11 @@
+# 1.2.13
+### Terminal
+- **Items switched off in the lobby settings are hidden on the ship's terminal too.** With TerminalFormatter / TerminalUtils installed the ship terminal draws its store page itself and skipped the step that hides switched-off items, so they still showed as buyable there (the mobile terminal was fine). Buying one by name was already blocked.
+
+### GeneralImprovements
+- **Teleporters set to NonScrap keep your tools.** GeneralImprovements' NonScrap option only kept the item in your hand: a shovel in another slot, the helmet lamp, vest and boots you wear, and drinks you bought all dropped. Now every tool in every slot stays with you and only scrap worth something drops. Drinks you bought or got from a soda machine count as tools. "Held" and "All" are unchanged.
+- Everyone in the lobby needs this version.
+
 # 1.2.12
 ### Player models
 - **Cat, Fox and Raccoon ears and Dragon horns take the colors of the suit you wear.** On the Thicc suits these pieces are painted with the body's own texture: the helmet paint. They now wear exactly what your body wears. On Thicc that is the very same material as the helmet, so the ears blend into it without a line, and a suit that paints the helmet differently paints the ears too. Fur, horns and tails that have their own colors on the original suits keep them.
