@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance changes · SleepyMiles Mods</title>
+<meta name="description" content="Every buff, nerf and tweak to items in SleepyMiles' Lethal Company mods, newest first.">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Same colours as the mod site (docs/index.html). */
+  :root {
+    --hull:#1b2126; --hull-deep:#151a1e; --panel:#222a30; --rivet:#36424a;
+    --text:#e8e4da; --muted:#9ba6ac; --hud:#ff7a1a; --hud-ink:#1b1209; --scan:#7fd6e6; --danger:#ff8a7a;
+    --display:"Chakra Petch","Segoe UI",sans-serif; --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+    --step--1:.875rem; --step-0:1rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:2.4rem;
+    --frame:url(changes/BuffFrame_1.png);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--hull); background-image:linear-gradient(var(--hull-deep),var(--hull) 420px); color:var(--text); font:400 var(--step-0)/1.55 var(--body); }
+  a { color:var(--scan); text-underline-offset:3px; }
+  :focus-visible { outline:2px solid var(--scan); outline-offset:3px; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  header.top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; border-bottom:1px solid var(--rivet); }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font:600 var(--step-0)/1 var(--display); letter-spacing:.02em; }
+  .brand img { width:28px; height:28px; }
+  nav a { font:600 var(--step--1)/1 var(--display); margin-left:18px; color:var(--muted); text-decoration:none; }
+  nav a[aria-current] { color:var(--hud); }
+
+  .hero { padding:44px 0 20px; }
+  .hero h1 { font:700 var(--step-3)/1.08 var(--display); margin:0 0 10px; }
+  .hero p { color:var(--muted); font-size:var(--step-1); margin:0; max-width:52ch; }
+
+  .filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 0; border-bottom:1px solid var(--rivet); position:sticky; top:0; background:var(--hull); z-index:2; }
+  .filters .group { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .filters .lbl { color:var(--muted); font-size:var(--step--1); margin-right:2px; }
+  .filters .sep { width:1px; height:24px; background:var(--rivet); margin:0 8px; }
+  .chip { background:transparent; color:var(--muted); border:1px solid var(--rivet); border-radius:4px; font:600 var(--step--1)/1 var(--display); padding:8px 12px; cursor:pointer; }
+  .chip:hover { border-color:var(--muted); }
+  .chip[aria-pressed="true"] { color:var(--text); border-color:var(--muted); background:var(--panel); }
+
+  .release { padding:24px 0; border-bottom:1px solid var(--rivet); }
+  .release > header { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .release .modicon { width:48px; height:48px; border-radius:4px; background:var(--panel); }
+  .release h2 { font:700 var(--step-1)/1.2 var(--display); margin:0; }
+  .release .ver { font:600 var(--step--1)/1 var(--display); color:var(--hud); margin-left:10px; }
+  .release .date { display:block; color:var(--muted); font-size:var(--step--1); }
+
+  ul.lines { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+  ul.lines > li { display:grid; grid-template-columns:64px 1fr; gap:6px 16px; align-items:start; padding:14px 16px; background:var(--panel); border-radius:4px; }
+  .pic { width:64px; height:64px; object-fit:contain; }
+  .pic.fallback { width:44px; height:44px; justify-self:center; opacity:.4; filter:grayscale(1); border-radius:4px; margin-top:4px; }
+
+  .head { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-bottom:6px; min-height:30px; }
+  .item { font:700 var(--step-1)/1.2 var(--display); }
+  .tag { font:700 .75rem/1 var(--display); letter-spacing:.06em; padding:5px 8px; border-radius:3px; border:1px solid currentColor; white-space:nowrap; }
+  .tag.buff   { color:var(--scan); }
+  .tag.nerf   { color:var(--danger); }
+  .tag.adjust { color:var(--hud); }
+  .tag.new    { color:var(--hud-ink); background:var(--hud); border-color:var(--hud); }
+
+  /* Number rows: "Price   $200 → $125". The old value stays readable (no line through it). */
+  table.stats { border-collapse:collapse; font-family:var(--display); }
+  table.stats td { padding:1px 0; vertical-align:baseline; }
+  table.stats td.k { color:var(--muted); padding-right:18px; font-weight:500; }
+  table.stats td.old { color:var(--text); font-weight:500; white-space:nowrap; }
+  table.stats td.arrow { color:var(--muted); padding:0 10px; }
+  table.stats td.new { font-weight:700; }
+  .buff   td.new { color:var(--scan); }
+  .nerf   td.new { color:var(--danger); }
+  .adjust td.new, .new td.new { color:var(--hud); }
+
+  /* Sentences for what isn't a number (like game patch notes). */
+  ul.notes { margin:4px 0 0; padding-left:1.1em; display:grid; gap:3px; max-width:62ch; }
+  ul.notes b { font-weight:700; }
+  .buff ul.notes b { color:var(--scan); } .nerf ul.notes b { color:var(--danger); }
+  .adjust ul.notes b, .new ul.notes b { color:var(--hud); }
+  ul.notes b.before { color:var(--muted); }
+  .why { margin:8px 0 0; color:var(--muted); font-size:var(--step--1); max-width:56ch; }
+  .why b { color:var(--text); font-weight:700; }
+
+  /* One section per buff / debuff: its icon in the in-game HUD frame (effect colour, same dash animation;
+     the picture is 3/4 of the frame, like the HUD), its name, then its changes. */
+  .fxgroup { margin-top:12px; }
+  .fxhead { display:flex; align-items:center; gap:10px; margin-bottom:2px; }
+  .fxhead .name { font:700 var(--step-0)/1.2 var(--display); color:var(--c2); }
+  .fxhead .newfx { font:700 .7rem/1 var(--display); letter-spacing:.06em; color:var(--hud-ink); background:var(--hud); padding:4px 6px; border-radius:3px; }
+  .fxbody { padding-left:56px; }
+
+  /* Icon rework: old picture → new picture, both in the HUD frame. */
+  .pairs { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px 14px; margin-top:6px; }
+  .pair { display:grid; justify-items:center; gap:4px; }
+  .pair .row { display:flex; align-items:center; gap:6px; }
+  .pair .arrow { color:var(--muted); font-family:var(--display); }
+  .pair .old { opacity:.85; }
+  .pair .name { font:600 .78rem/1.2 var(--display); color:var(--c2); text-align:center; }
+  .tag.rework { color:var(--text); }
+  .release .first { font:600 var(--step--1)/1 var(--display); color:var(--scan); margin-left:10px; }
+  .slot { position:relative; width:46px; height:46px; flex:none; }
+  .slot .frame { position:absolute; inset:0; background:var(--c); opacity:var(--a);
+    -webkit-mask:var(--frame) center/contain no-repeat; mask:var(--frame) center/contain no-repeat; }
+  .slot .icon { position:absolute; inset:12.5%; background:var(--img) center/contain no-repeat; }
+  /* Debuffs: the picture pulses to dark red and back every 2 s, like Frailty's BlinkIcon. */
+  .slot.debuff .icon::after { content:""; position:absolute; inset:0; background:rgb(166,92,92); mix-blend-mode:multiply;
+    -webkit-mask:var(--img) center/contain no-repeat; mask:var(--img) center/contain no-repeat;
+    opacity:0; animation:blink 2s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity:1; } }
+
+  .empty { color:var(--muted); padding:32px 0; }
+  footer { padding:20px 0 40px; color:var(--muted); font-size:var(--step--1); }
+  @media (max-width:640px) {
+    :root { --step-3:1.9rem; }
+    ul.lines > li { grid-template-columns:48px 1fr; padding:12px; }
+    .pic { width:48px; height:48px; }
+    .fxbody { padding-left:0; }
+    .filters { position:static; }
+  }
+  @media (prefers-reduced-motion:reduce) { .slot.debuff .icon::after { animation:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="favicon.png" alt="">SleepyMiles mods</a>
+    <nav><a href="./">Mods</a><a href="changes.html" aria-current="page">Changes</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>Balance changes</h1>
+    <p>Every buff, nerf and tweak to items in my mods, newest first.</p>
+  </section>
+
+  <div class="filters">
+    <div class="group"><span class="lbl">Mod</span><span class="group" id="modChips"></span></div>
+    <span class="sep"></span>
+    <div class="group"><span class="lbl">Type</span><span class="group" id="tagChips"></span></div>
+  </div>
+
+  <main id="list"></main>
+  <footer>Numbers are each mod's default settings. Servers can change them in the config.</footer>
+</div>
+
+<script src="changes_data.js" charset="utf-8"></script>
+<script src="changes.js" charset="utf-8"></script>
+</body>
+</html>

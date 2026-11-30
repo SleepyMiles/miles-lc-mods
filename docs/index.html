@@ -56,6 +56,9 @@
   }
   .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 600 var(--step-0)/1 var(--display); letter-spacing: 0.02em; }
   .brand img { width: 28px; height: 28px; }
+  .top-nav { display: flex; align-items: center; gap: 18px; }
+  .top-nav > a:not(.btn) { font: 600 var(--step--1)/1 var(--display); color: var(--muted); text-decoration: none; }
+  .top-nav > a:not(.btn):hover { color: var(--hud); }
 
   .hero { padding: 56px 0 40px; }
   .hero h1 {
@@ -187,7 +190,7 @@
   <div class="wrap">
     <header class="top">
       <a class="brand" href="./"><img src="favicon.png" alt="">SleepyMiles mods</a>
-      <a class="btn btn-line app-download" href="https://github.com/SleepyMiles/SleepyMiles-Mod-Manager/releases/latest">Download the app</a>
+      <nav class="top-nav"><a href="changes.html">Balance changes</a><a class="btn btn-line app-download" href="https://github.com/SleepyMiles/SleepyMiles-Mod-Manager/releases/latest">Download the app</a></nav>
     </header>
 
     <section class="hero">
