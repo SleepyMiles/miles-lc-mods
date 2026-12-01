@@ -55,10 +55,10 @@
     border-bottom: 1px solid var(--rivet);
   }
   .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 600 var(--step-0)/1 var(--display); letter-spacing: 0.02em; }
-  .brand img { width: 28px; height: 28px; }
+  .brand img { width: 44px; height: 44px; }
   .top-nav { display: flex; align-items: center; gap: 18px; }
   .top-nav > a:not(.btn) { font: 600 var(--step--1)/1 var(--display); color: var(--muted); text-decoration: none; }
-  .top-nav > a:not(.btn):hover { color: var(--hud); }
+  .top-nav > a:not(.btn):hover, .top-nav > a[aria-current] { color: var(--hud); }
 
   .hero { padding: 56px 0 40px; }
   .hero h1 {
@@ -184,13 +184,95 @@
   @media (prefers-reduced-motion: reduce) {
     .btn.pinging .ping { animation: none; }
   }
+
+  /* Mod cards in a grid (click one for the big detail view), search box, detail view. */
+  .wrap { max-width: 1000px; }
+  section.mods > h2 { font-size: var(--step-3); }
+  .search { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 0 14px; min-height: 48px;
+    background: var(--panel); border: 1px solid var(--rivet); border-radius: 8px; }
+  .search:focus-within { border-color: var(--hud); }
+  .search input { flex: 1; background: none; border: 0; outline: 0; color: var(--text); font: 400 var(--step-0)/1 var(--body); }
+  .search span { color: var(--muted); font-family: var(--display); }
+  #mod-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  #mod-list > .status { grid-column: 1 / -1; }
+  .mod {
+    grid-template-columns: 96px 1fr; gap: 6px 16px; align-content: start; cursor: pointer;
+    padding: 20px; background: var(--panel); border: 1px solid var(--rivet); border-radius: 8px;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .mod:last-child { border-bottom: 1px solid var(--rivet); }
+  .mod:hover, .mod:focus-visible { transform: translateY(-3px); border-color: var(--hud); box-shadow: 0 10px 28px rgba(0,0,0,.35); outline: none; }
+  .mod:hover h3, .mod:focus-visible h3 { color: var(--hud); }
+  .mod[hidden] { display: none; }
+  .mod .icon { width: 96px; height: 96px; grid-row: span 3; border-radius: 6px; }
+  .mod .title { flex-direction: column; gap: 2px; }
+  .mod .desc { font-size: var(--step--1); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mod .meta { font-size: .8rem; }
+  .mod .side { grid-row: auto; grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .mod .side .btn, .detail .btn-line { background: var(--hud); color: var(--hud-ink); border-color: var(--hud); }
+  .mod .side .btn:hover, .detail .btn-line:hover { background: #ff8c38; }
+  .mod .open-hint { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; }
+  .mod:hover .open-hint { color: var(--hud); }
+
+  .modal { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-start; justify-content: center;
+    padding: 5vh 16px; background: rgba(10, 13, 15, .78); overflow-y: auto; }
+  .modal[hidden] { display: none; }
+  .detail { position: relative; width: 100%; max-width: 860px; background: var(--hull); border: 1px solid var(--hud);
+    border-radius: 10px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .detail .close { position: absolute; top: 12px; right: 14px; background: none; border: 0; color: var(--muted);
+    font-size: 1.8rem; line-height: 1; cursor: pointer; }
+  .detail .close:hover { color: var(--hud); }
+  .detail .head { display: grid; grid-template-columns: 160px 1fr; gap: 6px 24px; align-items: start; }
+  .detail .head img { width: 160px; height: 160px; border-radius: 8px; grid-row: span 4; background: var(--panel); }
+  .detail h2 { font: 700 var(--step-3)/1.08 var(--display); margin: 0; }
+  .detail .ver { font: 600 var(--step-0)/1 var(--display); color: var(--hud); }
+  .detail .by, .detail .meta { color: var(--muted); font-size: var(--step--1); margin: 0; }
+  .detail .meta strong { color: var(--text); }
+  .detail .desc { margin: 6px 0 0; font-size: var(--step-1); }
+  .detail .note { color: var(--scan); margin: 0; }
+  .detail .actions { margin-top: 14px; }
+  .detail .tabs { display: flex; gap: 6px; margin: 24px 0 0; }
+  .detail .tabs button { background: transparent; color: var(--muted); border: 1px solid var(--rivet); border-radius: 4px;
+    font: 600 var(--step--1)/1 var(--display); padding: 9px 14px; cursor: pointer; }
+  .detail .tabs button:hover { color: var(--hud); border-color: var(--hud); }
+  .detail .tabs button[aria-selected="true"] { color: var(--hud-ink); background: var(--hud); border-color: var(--hud); }
+  .detail .md { max-height: none; font-size: var(--step-0); padding: 20px 24px; }
+  body.modal-open { overflow: hidden; }
+
+  /* Grid / List switch (remembered). List = one mod per row, big panel, button on the right. */
+  .list-tools { display: flex; gap: 10px; align-items: stretch; margin: 0 0 16px; }
+  .list-tools .search { flex: 1; margin: 0; }
+  .view-switch { display: flex; border: 1px solid var(--rivet); border-radius: 8px; overflow: hidden; }
+  .view-switch button { background: var(--panel); color: var(--muted); border: 0; padding: 0 16px; cursor: pointer;
+    font: 600 var(--step--1)/1 var(--display); }
+  .view-switch button + button { border-left: 1px solid var(--rivet); }
+  .view-switch button:hover { color: var(--hud); }
+  .view-switch button[aria-pressed="true"] { background: var(--hud); color: var(--hud-ink); }
+  #mod-list.as-list { grid-template-columns: 1fr; gap: 10px; }
+  #mod-list.as-list .mod { grid-template-columns: 96px 1fr auto; border-left: 3px solid var(--rivet); }
+  #mod-list.as-list .mod:hover, #mod-list.as-list .mod:focus-visible { transform: none; background: #252e35; border-color: var(--hud); }
+  #mod-list.as-list .mod .title { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  #mod-list.as-list .mod .desc { -webkit-line-clamp: unset; display: block; font-size: var(--step-0); }
+  #mod-list.as-list .mod .side { grid-row: 1 / span 2; grid-column: 3; flex-direction: column; align-items: flex-end; justify-content: flex-start; margin-top: 0; }
+  #mod-list.as-list .mod .open-hint { grid-column: 2 / -1; }
+  @media (max-width: 640px) {
+    #mod-list.as-list .mod { grid-template-columns: 64px 1fr; }
+    #mod-list.as-list .mod .icon { width: 64px; height: 64px; }
+    #mod-list.as-list .mod .side { grid-row: auto; grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; margin-top: 10px; }
+  }
+  @media (max-width: 760px) {
+    #mod-list { grid-template-columns: 1fr; }
+    .detail { padding: 20px; }
+    .detail .head { grid-template-columns: 96px 1fr; }
+    .detail .head img { width: 96px; height: 96px; }
+  }
 </style>
 </head>
 <body>
   <div class="wrap">
     <header class="top">
       <a class="brand" href="./"><img src="favicon.png" alt="">SleepyMiles mods</a>
-      <nav class="top-nav"><a href="changes.html">Balance changes</a><a class="btn btn-line app-download" href="https://github.com/SleepyMiles/SleepyMiles-Mod-Manager/releases/latest">Download the app</a></nav>
+      <nav class="top-nav"><a href="./" aria-current="page">Mods</a><a href="changes.html">Balance changes</a><a class="btn btn-line app-download" href="https://github.com/SleepyMiles/SleepyMiles-Mod-Manager/releases/latest">Download the app</a></nav>
     </header>
 
     <section class="hero">
@@ -228,6 +310,13 @@
     <section class="mods" aria-labelledby="mods-h">
       <h2 id="mods-h">Mods</h2>
       <p>Anything a mod needs from Thunderstore is installed with it, in the app or in Gale.</p>
+      <div class="list-tools">
+        <label class="search"><span>⌕</span><input id="mod-search" type="search" placeholder="Search mods" aria-label="Search mods"></label>
+        <div class="view-switch" role="group" aria-label="Layout">
+          <button type="button" data-view="grid" aria-pressed="true">▦ Grid</button>
+          <button type="button" data-view="list" aria-pressed="false">☰ List</button>
+        </div>
+      </div>
       <div id="mod-list"><p class="status">Loading mods…</p></div>
     </section>
 
@@ -235,6 +324,13 @@
       <p>Made by SleepyMiles for friends. Not affiliated with Thunderstore, Gale or Zeekerss.</p>
       <p>Found a bug? <a href="https://github.com/SleepyMiles/miles-lc-mods/issues">Open an issue</a>.</p>
     </footer>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="detail" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+      <button type="button" class="close" id="modal-close" aria-label="Close">×</button>
+      <div id="detail-body"></div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
@@ -341,9 +437,53 @@
 
     const row = el("article", { class: "mod", id: "mod-" + m.id.replace(/\s+/g, "-") }, [icon, body, side]);
 
+    // Click the card (not its buttons) or press Enter on it: the big detail view.
+    row.append(el("span", { class: "open-hint", text: "Click for details, README and changelog" }));
+    row.tabIndex = 0;
+    row.addEventListener("click", e => { if (!e.target.closest("a, button")) openDetail(m); });
+    row.addEventListener("keydown", e => { if (e.key === "Enter" && e.target === row) openDetail(m); });
+    return row;
+  }
+
+  // ---- Detail view: everything about one mod on a big screen. Link straight to it with #mod-<id>.
+  const modal = document.getElementById("modal");
+  const detailBody = document.getElementById("detail-body");
+  let lastFocus = null;
+
+  function closeDetail() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (location.hash.startsWith("#mod-")) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById("modal-close").addEventListener("click", closeDetail);
+  modal.addEventListener("click", e => { if (e.target === modal) closeDetail(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDetail(); });
+
+  function openDetail(m) {
+    lastFocus = document.activeElement;
+    const deps = (m.dependencies || []).filter(d => !/BepInExPack/i.test(d)).map(depName);
+    const meta = el("p", { class: "meta" }, [el("span", { text: "Updated " + (m.updated || "") })]);
+    if (deps.length) { meta.append(document.createTextNode(". Also installs: ")); meta.append(el("strong", { text: deps.join(", ") })); }
+
+    const install = el("a", { class: "btn btn-line", href: SCHEME + encodeURIComponent(m.id), title: "Needs the Gale helper" }, [el("span", { class: "ping" }), el("span", { text: "Install in Gale" })]);
+    install.addEventListener("click", e => { e.preventDefault(); launch(install, install.href, m.name); });
+    const zip = el("a", { class: "zip", href: m.download, text: "Download zip " + formatSize(m.size) });
+
+    const head = el("div", { class: "head" }, [
+      el("img", { src: m.icon ? encodeURI(m.icon) : "favicon.png", alt: "" }),
+      el("h2", { id: "detail-name", text: m.name }),
+      el("p", { class: "by" }, [el("span", { class: "ver", text: "v" + m.version }), document.createTextNode("  by " + (m.author || "SleepyMiles"))]),
+      el("p", { class: "desc", text: m.description || "" }),
+      el("div", {}, [meta, m.notes ? el("p", { class: "note", text: m.notes }) : null,
+        el("div", { class: "actions" }, [install, zip])]),
+    ]);
+    detailBody.textContent = "";
+    detailBody.append(head);
+
     const docs = [["README", m.readme], ["Changelog", m.changelog]].filter(d => d[1]);
     if (docs.length) {
-      const more = el("details", { class: "more" }, [el("summary", { text: "Details" })]);
       const tabs = el("div", { class: "tabs", role: "tablist" });
       const panel = el("div", { class: "md", role: "tabpanel" });
       docs.forEach(([label, path], i) => {
@@ -355,12 +495,32 @@
         });
         tabs.append(b);
       });
-      more.append(tabs, panel);
-      more.addEventListener("toggle", () => { if (more.open && !panel.dataset.loaded) { panel.dataset.loaded = "1"; renderMarkdown(panel, docs[0][1]); } });
-      row.append(more);
+      detailBody.append(tabs, panel);
+      renderMarkdown(panel, docs[0][1]);
     }
-    return row;
+
+    modal.hidden = false;
+    modal.scrollTop = 0;
+    document.body.classList.add("modal-open");
+    try { history.replaceState(null, "", location.pathname + location.search + "#mod-" + m.id.replace(/\s+/g, "-")); } catch (e) {}
+    document.getElementById("modal-close").focus();
   }
+
+  // ---- Grid / List switch, remembered in this browser.
+  const viewButtons = document.querySelectorAll(".view-switch button");
+  function setView(v) {
+    list.classList.toggle("as-list", v === "list");
+    viewButtons.forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v ? "true" : "false"));
+    try { localStorage.setItem("modView", v); } catch (e) {}
+  }
+  viewButtons.forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+  try { if (localStorage.getItem("modView") === "list") setView("list"); } catch (e) {}
+
+  // ---- Search box: hides the cards that don't match.
+  document.getElementById("mod-search").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    list.querySelectorAll(".mod").forEach(a => { a.hidden = q && !a.textContent.toLowerCase().includes(q); });
+  });
 
   fetch("https://api.github.com/repos/SleepyMiles/SleepyMiles-Mod-Manager/releases/latest")
     .then(r => r.ok ? r.json() : null)
@@ -381,6 +541,8 @@
       list.textContent = "";
       if (!mods.length) { list.append(el("p", { class: "status", text: "No mods are listed yet." })); return; }
       mods.forEach(m => list.append(modRow(m)));
+      const linked = mods.find(m => location.hash === "#mod-" + m.id.replace(/\s+/g, "-"));
+      if (linked) openDetail(linked);
 
       const all = document.getElementById("install-all");
       all.querySelector(".label").textContent = mods.length === 1 ? "Install " + mods[0].name + " in Gale" : "Install or update all " + mods.length + " in Gale";

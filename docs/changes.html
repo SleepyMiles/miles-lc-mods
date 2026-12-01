@@ -23,9 +23,14 @@
   .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
   header.top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; border-bottom:1px solid var(--rivet); }
   .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font:600 var(--step-0)/1 var(--display); letter-spacing:.02em; }
-  .brand img { width:28px; height:28px; }
-  nav a { font:600 var(--step--1)/1 var(--display); margin-left:18px; color:var(--muted); text-decoration:none; }
-  nav a[aria-current] { color:var(--hud); }
+  .brand img { width:44px; height:44px; }
+  /* Same top bar as the Mods page: links, then the Download button. Hover / current page = orange. */
+  .top-nav { display:flex; align-items:center; gap:18px; }
+  .top-nav > a:not(.btn) { font:600 var(--step--1)/1 var(--display); color:var(--muted); text-decoration:none; }
+  .top-nav > a:not(.btn):hover, .top-nav > a[aria-current] { color:var(--hud); }
+  .btn { display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:4px; border:1px solid var(--rivet);
+    font:600 var(--step-0)/1 var(--display); letter-spacing:.02em; text-decoration:none; color:var(--text); white-space:nowrap; }
+  .btn:hover { border-color:var(--hud); color:var(--hud); }
 
   .hero { padding:44px 0 20px; }
   .hero h1 { font:700 var(--step-3)/1.08 var(--display); margin:0 0 10px; }
@@ -36,8 +41,8 @@
   .filters .lbl { color:var(--muted); font-size:var(--step--1); margin-right:2px; }
   .filters .sep { width:1px; height:24px; background:var(--rivet); margin:0 8px; }
   .chip { background:transparent; color:var(--muted); border:1px solid var(--rivet); border-radius:4px; font:600 var(--step--1)/1 var(--display); padding:8px 12px; cursor:pointer; }
-  .chip:hover { border-color:var(--muted); }
-  .chip[aria-pressed="true"] { color:var(--text); border-color:var(--muted); background:var(--panel); }
+  .chip:hover { border-color:var(--hud); color:var(--hud); }
+  .chip[aria-pressed="true"] { color:var(--hud-ink); border-color:var(--hud); background:var(--hud); }
 
   .release { padding:24px 0; border-bottom:1px solid var(--rivet); }
   .release > header { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
@@ -49,7 +54,7 @@
   ul.lines { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
   ul.lines > li { display:grid; grid-template-columns:64px 1fr; gap:6px 16px; align-items:start; padding:14px 16px; background:var(--panel); border-radius:4px; }
   .pic { width:64px; height:64px; object-fit:contain; }
-  .pic.fallback { width:44px; height:44px; justify-self:center; opacity:.4; filter:grayscale(1); border-radius:4px; margin-top:4px; }
+  .pic.fallback { width:52px; height:52px; justify-self:center; border-radius:4px; margin-top:4px; }
 
   .head { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-bottom:6px; min-height:30px; }
   .item { font:700 var(--step-1)/1.2 var(--display); }
@@ -66,6 +71,8 @@
   table.stats td.old { color:var(--text); font-weight:500; white-space:nowrap; }
   table.stats td.arrow { color:var(--muted); padding:0 10px; }
   table.stats td.new { font-weight:700; }
+  /* Company Credits symbol, like the game's terminal: a narrow upright bar right before the number. */
+  .cr { display:inline-block; width:.42em; height:.78em; background:currentColor; margin-right:.12em; vertical-align:-.04em; }
   .buff   td.new { color:var(--scan); }
   .nerf   td.new { color:var(--danger); }
   .adjust td.new, .new td.new { color:var(--hud); }
@@ -114,6 +121,7 @@
     .pic { width:48px; height:48px; }
     .fxbody { padding-left:0; }
     .filters { position:static; }
+    .top-nav .btn { display:none; }
   }
   @media (prefers-reduced-motion:reduce) { .slot.debuff .icon::after { animation:none; } }
 </style>
@@ -122,7 +130,7 @@
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./"><img src="favicon.png" alt="">SleepyMiles mods</a>
-    <nav><a href="./">Mods</a><a href="changes.html" aria-current="page">Changes</a></nav>
+    <nav class="top-nav"><a href="./">Mods</a><a href="changes.html" aria-current="page">Balance changes</a><a class="btn" href="https://github.com/SleepyMiles/SleepyMiles-Mod-Manager/releases/latest">Download the app</a></nav>
   </header>
 
   <section class="hero">
