@@ -1,3 +1,22 @@
+# 1.2.16
+### Flippers
+- **No more shaking screen while swimming.** The Flippers made the game think you were sprinting every other frame, so the camera kept zooming in and out under water.
+- **Swimming no longer drains your stamina.** You still move where you look, swim up with jump and down with crouch, sink slowly when you stop, and drowning still counts.
+- Everyone in the lobby needs this version.
+
+# 1.2.15
+### Cursed gamepad
+- **Monsters it kills now die for everyone.** Shooting a monster with the cursed gamepad (and lifting the curse in the ship) killed some monsters only on the host: for the other players they stayed alive, frozen, and could still hurt them.
+- **The curse lifts for everyone when the gamepad lies in the ship.** Before, each player's game only lifted it when it saw the holder walk into the ship, so after a friend dropped it there the music kept playing for the others.
+- Everyone in the lobby needs this version.
+
+# 1.2.14
+### Fixes for other mods
+- **Items you pick up no longer stay on the ground for others.** While someone held the belt bag, Cruiser Additions crashed on every pick-up on that player's game (it reads the held slot, which the game sets to 50 for the belt bag), so the pick-up stopped half way: for them the item stayed on the ground while you carried it.
+- **No more error spam from player models.** ModelReplacementAPI (comes with AdvancedCompany) had the same belt bag problem and wrote an error every frame (over 21,000 in one evening on a friend's game), which costs frames.
+- **The 1.2.13 fix for the ship terminal now really works**: items switched off in the lobby settings are hidden on the ship terminal's store (1.2.13 forgot to switch that fix on).
+- Everyone in the lobby needs this version.
+
 # 1.2.13
 ### Terminal
 - **Items switched off in the lobby settings are hidden on the ship's terminal too.** With TerminalFormatter / TerminalUtils installed the ship terminal draws its store page itself and skipped the step that hides switched-off items, so they still showed as buyable there (the mobile terminal was fine). Buying one by name was already blocked.

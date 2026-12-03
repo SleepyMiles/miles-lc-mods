@@ -12,7 +12,7 @@
       "id": "AdvancedCompany",
       "name": "AdvancedCompany",
       "author": "SleepyMiles",
-      "version": "1.2.13",
+      "version": "1.2.16",
       "description": "Unofficial compatible update for v.81 by SleepyMiles. The most advanced and by far most stable lobby mod with perfect additions for your LethalCompany adventure. Including nearly perfectly synched late joining into lobbies. Includes cosmetics compability. Fully configurable in-game with preset support.",
       "dependencies": [
         "BepInEx-BepInExPack-5.4.2305",
@@ -20,10 +20,10 @@
         "x753-More_Suits-1.5.4"
       ],
       "website": "https://RedactedDueToThunderstoreLethalCompanyModdingModeratorTeamPolicy",
-      "download": "https://github.com/SleepyMiles/miles-lc-mods/releases/download/AdvancedCompany-1.2.13/AdvancedCompany-1.2.13.zip",
-      "size": 57004649,
-      "sha256": "97b52566282554df5acb482c80e4c3929ae56d4fe79ef53860e6c34149d04741",
-      "updated": "2026-11-27",
+      "download": "https://github.com/SleepyMiles/miles-lc-mods/releases/download/AdvancedCompany-1.2.16/AdvancedCompany-1.2.16.zip",
+      "size": 57078806,
+      "sha256": "68d29f0f77b52e52e909cd79c935437a455e9c8ef51049c7d13b7df95850922c",
+      "updated": "2026-12-03",
       "icon": "mods/AdvancedCompany/icon.png",
       "readme": "mods/AdvancedCompany/README.md",
       "changelog": "mods/AdvancedCompany/CHANGELOG.md",
