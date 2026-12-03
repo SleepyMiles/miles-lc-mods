@@ -4,6 +4,11 @@ This project is open source and are released under the MIT License, To view more
 
 ----
 
+### Private fork (SleepyMiles), 1.2.0
+For playing with friends, not an official release. Added: the mod remembers the server address and port you joined last, your username (the same one for hosting and joining), and whether you picked Local only or Allow remote connections. Switch: `[Remember]` in `TIRTAGT.LCDirectLAN.cfg`.
+
+----
+
 ### Features (Fixes and Enhancements to LAN Lobbies)
 - Modify Lobby Hosting Port, allowing multiple lobbies to be hosted in the same IP Address
 

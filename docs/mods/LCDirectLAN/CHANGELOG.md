@@ -6,6 +6,14 @@ The change logs are organized in reverse chronological order, with the latest re
 Dates are in the format of `YYYY-MM-DD` (Year-Month-Day).
 
 ----
+## [1.2.0] - 2026-11-12
+Private fork by SleepyMiles, for playing with friends. Not an official release.
+- New **Remember** setting (on by default): the join window opens with the address and port you joined last, and the address is saved every time you connect. While it is on, `HideRawJoinData` and `RememberLastJoinSettings` are not used.
+- Your username is saved when you join and when you host, and the host window shows it in its box.
+- **One name for hosting and joining** (on by default): changing your name in one window changes it in the other, so mods that save things per player name (AdvancedCompany on LAN) see you as the same player either way. A name that was only set on one side is copied to the other the first time.
+- The host window remembers **Local only / Allow remote connections** (the game went back to Local only every time).
+- `Custom Username` is now on by default for new installs.
+
 ## [1.1.3] - 2024-04-07
 - Fix unable to host when HostUsernameInput is false or unavailable
 
