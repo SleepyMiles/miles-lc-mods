@@ -70,6 +70,27 @@
       "notes": "Fork of viviko's BunkbedRevive, fixed for v81."
     },
     {
+      "id": "Drinkable",
+      "name": "Drinkable",
+      "author": "SleepyMiles",
+      "version": "1.4.0",
+      "description": "Formerly DrinkableSoda. Drink the Red soda and find 19 new drinks with their own buffs. Store, Soda Machine and Drink Machine. Works with FrailtyPlus, FrailtyMedical, TZPPlus and EladsHUD+ (all optional). Host-synced.",
+      "dependencies": [
+        "BepInEx-BepInExPack-5.4.2305",
+        "Sigurd-CSync-5.0.1",
+        "Evaisa-LethalLib-1.2.0"
+      ],
+      "website": "https://github.com/SleepyMiles/Drinkable",
+      "download": "https://github.com/SleepyMiles/miles-lc-mods/releases/download/Drinkable-1.4.0/Drinkable-1.4.0.zip",
+      "size": 9476199,
+      "sha256": "46f33d61abb690625b7772766248fb90cc71d1e9eeaada5dcad6873ab2d0e54b",
+      "updated": "2026-12-03",
+      "icon": "mods/Drinkable/icon.png",
+      "readme": "mods/Drinkable/README.md",
+      "changelog": "mods/Drinkable/CHANGELOG.md",
+      "notes": null
+    },
+    {
       "id": "FrailtyMeltDown",
       "name": "FrailtyMeltDown",
       "author": "SleepyMiles",
