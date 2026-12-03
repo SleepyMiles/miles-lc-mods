@@ -91,6 +91,27 @@
       "notes": null
     },
     {
+      "id": "FrailtyMedical",
+      "name": "FrailtyMedical",
+      "author": "SleepyMiles",
+      "version": "0.11.0",
+      "description": "BETA. Medical add-on for FrailtyPlus: Bandage, First Aid Kit, Morphine (revive a teammate), Epinephrine, Antifungal, Steroids, Painkillers, Antibiotics, Sedatives and the rare SCP-500, with first-person animations.",
+      "dependencies": [
+        "BepInEx-BepInExPack-5.4.2305",
+        "Sigurd-CSync-5.0.1",
+        "SleepyMiles-FrailtyPlus-1.2.0"
+      ],
+      "website": "https://github.com/SleepyMiles/FrailtyMedical",
+      "download": "https://github.com/SleepyMiles/miles-lc-mods/releases/download/FrailtyMedical-0.11.0/FrailtyMedical-0.11.0.zip",
+      "size": 5203036,
+      "sha256": "3fcac9638ede4d17aaf8f95cdbf74ab817cbedf5b6261cf30720f5dcb907aa93",
+      "updated": "2026-12-03",
+      "icon": "mods/FrailtyMedical/icon.png",
+      "readme": "mods/FrailtyMedical/README.md",
+      "changelog": "mods/FrailtyMedical/CHANGELOG.md",
+      "notes": null
+    },
+    {
       "id": "FrailtyMeltDown",
       "name": "FrailtyMeltDown",
       "author": "SleepyMiles",
