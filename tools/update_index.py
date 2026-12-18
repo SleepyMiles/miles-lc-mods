@@ -88,6 +88,11 @@ def read_manifest(z):
     for d in m["dependencies"]:
         if not isinstance(d, str) or not DEP.match(d.strip()):
             fail(f"dependency \"{d}\" must look like Author-Name-1.2.3")
+    # Which game the mod is for: "game": "repo" for R.E.P.O.; no "game" = Lethal Company.
+    game = m.get("game", build_app_index.DEFAULT_GAME)
+    if game not in build_app_index.GAMES:
+        fail(f"\"game\" in manifest.json must be one of {', '.join(build_app_index.GAMES)} (or left out for Lethal Company), not \"{game}\".")
+    m["game"] = game
     return m
 
 
@@ -122,7 +127,7 @@ def add_mod(index, tag, path, notes):
         build_app_index.record_version(
             history, name, m["version_number"], m["description"], [d.strip() for d in m["dependencies"]],
             m["website_url"], os.path.getsize(path), build_app_index.now_iso(),
-            readme=text("readme.md"), changelog=text("changelog.md"))
+            readme=text("readme.md"), changelog=text("changelog.md"), game=m["game"])
         build_app_index.save_history(history)
         build_app_index.build(history)
 
@@ -130,6 +135,7 @@ def add_mod(index, tag, path, notes):
     entry = {
         "id": name,
         "name": name.replace("_", " ").strip(),
+        "game": m["game"],
         "author": m.get("author") or m.get("author_name") or "SleepyMiles",
         "version": m["version_number"],
         "description": m["description"],

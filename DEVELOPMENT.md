@@ -20,6 +20,11 @@ Fix the script and re-run the workflow instead.
 Rules the script enforces: the manifest `name` uses `[A-Za-z0-9_]` and must stay the same between versions, the version is
 plain semver, and the tag and file name match `<name>-<version>`.
 
+**Games:** a mod is for Lethal Company unless its manifest says `"game": "repo"` (R.E.P.O.). The list is in
+`tools/build_app_index.py` (`GAMES`). `mods.json` entries carry `game`; the app reads Lethal Company's mods from `api/v1/`
+(older app versions look there) and R.E.P.O.'s from `api/v1/repo/` (Miles Mod Manager 1.1.1+). The site's game switch
+shows each game's mods.
+
 ## Other files
 
 - `docs/index.html`: the site. Its main download button points at the latest Miles Mod Manager installer.

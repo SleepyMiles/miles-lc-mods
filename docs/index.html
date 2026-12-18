@@ -240,6 +240,16 @@
   body.modal-open { overflow: hidden; }
 
   /* Grid / List switch (remembered). List = one mod per row, big panel, button on the right. */
+  /* Game switch (Lethal Company / R.E.P.O.): picked = orange, remembered, #repo in the link opens R.E.P.O. */
+  .game-switch { display: inline-flex; margin: 0 0 22px; border: 1px solid var(--rivet); border-radius: 8px; overflow: hidden; }
+  .game-switch button { display: flex; align-items: center; gap: 10px; background: var(--panel); color: var(--muted); border: 0;
+    padding: 8px 18px 8px 8px; cursor: pointer; font: 600 var(--step-0)/1 var(--display); }
+  .game-switch button + button { border-left: 1px solid var(--rivet); }
+  .game-switch button:hover { color: var(--hud); }
+  .game-switch button[aria-pressed="true"] { background: var(--hud); color: var(--hud-ink); }
+  .game-switch img { width: 32px; height: 32px; border-radius: 4px; }
+  #mod-list .empty-game { grid-column: 1 / -1; padding: 28px; background: var(--panel); border: 1px dashed var(--rivet); border-radius: 8px; color: var(--muted); }
+  #mod-list .empty-game strong { color: var(--text); }
   .list-tools { display: flex; gap: 10px; align-items: stretch; margin: 0 0 16px; }
   .list-tools .search { flex: 1; margin: 0; }
   .view-switch { display: flex; border: 1px solid var(--rivet); border-radius: 8px; overflow: hidden; }
@@ -276,8 +286,12 @@
     </header>
 
     <section class="hero">
-      <h1>Lethal Company mods that aren't on Thunderstore</h1>
-      <p class="lede">Miles Mod Manager has Thunderstore and these mods in one app. Import my profile code and you get everything, updates included.</p>
+      <div class="game-switch" role="group" aria-label="Game">
+        <button type="button" data-game="lethal-company" aria-pressed="true"><img src="https://ccdn.thunderstore.io/assets/lethal-company/lethal-company-icon-192x192.webp" alt="">Lethal Company</button>
+        <button type="button" data-game="repo" aria-pressed="false"><img src="https://ccdn.thunderstore.io/assets/repo/repo-icon-192x192.webp" alt="">R.E.P.O.</button>
+      </div>
+      <h1 id="hero-title">Lethal Company mods that aren't on Thunderstore</h1>
+      <p class="lede" id="hero-lede">Miles Mod Manager has Thunderstore and these mods in one app. Import my profile code and you get everything, updates included.</p>
       <div class="actions">
         <a class="btn btn-hud btn-big app-download" href="https://github.com/SleepyMiles/SleepyMiles-Mod-Manager/releases/latest"><span class="label">Download Miles Mod Manager</span></a>
         <span class="app-version"></span>
@@ -287,8 +301,8 @@
         <h2>Getting started</h2>
         <ol>
           <li>Download the app and run the installer. If Windows says it protected your PC, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-          <li>Open it and pick Lethal Company.</li>
-          <li>Import my profile code: <strong>Import → profile from code</strong>. All mods come in, from Thunderstore and from this site.</li>
+          <li>Open it and pick <span id="step-game">Lethal Company</span>.</li>
+          <li id="step-code">Import my profile code: <strong>Import → profile from code</strong>. All mods come in, from Thunderstore and from this site.</li>
         </ol>
         <p class="fine">The app updates itself. It's based on <a href="https://github.com/Kesomannen/gale">Gale</a> by Kesomannen and keeps its own profiles, so it never touches your Gale setup.</p>
       </div>
@@ -516,11 +530,63 @@
   viewButtons.forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
   try { if (localStorage.getItem("modView") === "list") setView("list"); } catch (e) {}
 
+  // ---- Game switch: Lethal Company or R.E.P.O. (a mod's "game" in mods.json; none = Lethal Company).
+  const GAMES = {
+    "lethal-company": {
+      title: "Lethal Company mods that aren't on Thunderstore",
+      lede: "Miles Mod Manager has Thunderstore and these mods in one app. Import my profile code and you get everything, updates included.",
+    },
+    "repo": {
+      title: "R.E.P.O. mods that aren't on Thunderstore",
+      lede: "Miles Mod Manager supports R.E.P.O. too: pick R.E.P.O. in the app's game list, then install mods from Thunderstore and from here.",
+    },
+  };
+  const gameOf = m => (m && m.game) || "lethal-company";
+  let game = "lethal-company";
+  const gameButtons = document.querySelectorAll(".game-switch button");
+
+  // Shows the cards of the picked game that match the search, or a note when the game has none yet.
+  function applyFilter() {
+    const q = document.getElementById("mod-search").value.trim().toLowerCase();
+    let shown = 0, inGame = 0;
+    list.querySelectorAll(".mod").forEach(a => {
+      const mine = a.dataset.game === game;
+      if (mine) inGame++;
+      a.hidden = !mine || (q && !a.textContent.toLowerCase().includes(q));
+      if (!a.hidden) shown++;
+    });
+    const empty = list.querySelector(".empty-game");
+    if (empty) empty.hidden = inGame > 0 || !list.querySelector(".mod");
+  }
+
+  function setGame(g, remember = true) {
+    if (!GAMES[g]) g = "lethal-company";
+    game = g;
+    gameButtons.forEach(b => b.setAttribute("aria-pressed", b.dataset.game === g ? "true" : "false"));
+    document.getElementById("hero-title").textContent = GAMES[g].title;
+    document.getElementById("hero-lede").textContent = GAMES[g].lede;
+    document.getElementById("step-game").textContent = g === "repo" ? "R.E.P.O." : "Lethal Company";
+    // My profile code is a Lethal Company profile.
+    document.getElementById("step-code").hidden = g !== "lethal-company";
+    // The Gale helper only installs into Lethal Company.
+    const gale = document.getElementById("gale");
+    if (gale) gale.hidden = g !== "lethal-company";
+    if (remember) { try { localStorage.setItem("modGame", g); } catch (e) {} }
+    applyFilter();
+  }
+  gameButtons.forEach(b => b.addEventListener("click", () => {
+    setGame(b.dataset.game);
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + b.dataset.game); } catch (e) {}
+  }));
+  {
+    const fromLink = location.hash.slice(1);
+    let saved = null;
+    try { saved = localStorage.getItem("modGame"); } catch (e) {}
+    setGame(GAMES[fromLink] ? fromLink : (saved || "lethal-company"), false);
+  }
+
   // ---- Search box: hides the cards that don't match.
-  document.getElementById("mod-search").addEventListener("input", e => {
-    const q = e.target.value.trim().toLowerCase();
-    list.querySelectorAll(".mod").forEach(a => { a.hidden = q && !a.textContent.toLowerCase().includes(q); });
-  });
+  document.getElementById("mod-search").addEventListener("input", applyFilter);
 
   fetch("https://api.github.com/repos/SleepyMiles/SleepyMiles-Mod-Manager/releases/latest")
     .then(r => r.ok ? r.json() : null)
@@ -540,15 +606,22 @@
       const mods = index.mods || [];
       list.textContent = "";
       if (!mods.length) { list.append(el("p", { class: "status", text: "No mods are listed yet." })); return; }
-      mods.forEach(m => list.append(modRow(m)));
+      mods.forEach(m => { const row = modRow(m); row.dataset.game = gameOf(m); list.append(row); });
+      const empty = el("p", { class: "empty-game" });
+      empty.innerHTML = "<strong>No R.E.P.O. mods here yet.</strong> You can still get every R.E.P.O. mod from Thunderstore in Miles Mod Manager: pick R.E.P.O. in its game list.";
+      list.append(empty);
       const linked = mods.find(m => location.hash === "#mod-" + m.id.replace(/\s+/g, "-"));
+      if (linked) setGame(gameOf(linked), false);
+      applyFilter();
       if (linked) openDetail(linked);
 
+      // The Gale helper's "Install all" is Lethal Company only.
+      const lcMods = mods.filter(m => gameOf(m) === "lethal-company");
       const all = document.getElementById("install-all");
-      all.querySelector(".label").textContent = mods.length === 1 ? "Install " + mods[0].name + " in Gale" : "Install or update all " + mods.length + " in Gale";
+      all.querySelector(".label").textContent = lcMods.length === 1 ? "Install " + lcMods[0].name + " in Gale" : "Install or update all " + lcMods.length + " in Gale";
       all.href = SCHEME + "all";
       all.removeAttribute("aria-disabled");
-      all.addEventListener("click", e => { e.preventDefault(); launch(all, all.href, mods.length + " mods"); });
+      all.addEventListener("click", e => { e.preventDefault(); launch(all, all.href, lcMods.length + " mods"); });
 
       if (index.helper && index.helper.download) {
         document.querySelectorAll(".helper-download").forEach(a => {

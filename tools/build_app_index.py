@@ -15,6 +15,9 @@ asks for the small index with a cache-busting query, so it always sees the newes
 
 Every published version is kept in versions.json, so profile codes that pin an older version still resolve
 (the zip for each version stays on its GitHub release).
+
+Games: a mod belongs to one game (manifest "game", default "lethal-company"). Lethal Company's list stays at
+api/v1/ (older app versions read it there); every other game gets its own list at api/v1/<game>/, e.g. api/v1/repo/.
 """
 import datetime
 import glob
@@ -33,6 +36,10 @@ API = os.path.join(DOCS, "api", "v1")
 HISTORY = os.path.join(API, "versions.json")
 RECENT_CHUNKS = os.path.join(API, "chunks.json")
 KEEP_CHUNKS = 5  # older chunk files are deleted; a few are kept for apps mid-download
+
+# The games the site hosts mods for (Thunderstore community slugs). The first is the default.
+GAMES = ["lethal-company", "repo"]
+DEFAULT_GAME = GAMES[0]
 
 # Stable IDs: the same mod always gets the same UUID, and they can't collide with Thunderstore's random ones.
 NAMESPACE = uuid.UUID("5f0c8c7e-3d1a-4b9e-9a51-6d1c2a7f4e10")
@@ -67,10 +74,15 @@ def save_history(history):
         f.write("\n")
 
 
-def record_version(history, name, version, description, dependencies, website, size, date, readme=None, changelog=None):
+def record_version(history, name, version, description, dependencies, website, size, date, readme=None, changelog=None,
+                   game=DEFAULT_GAME):
     """Add or replace one version of a mod in the history (called when a release is published)."""
     mods = history.setdefault("mods", {})
     entry = mods.setdefault(name, {"date_created": date, "versions": {}})
+    if game != DEFAULT_GAME:
+        entry["game"] = game
+    else:
+        entry.pop("game", None)
     entry["versions"][version] = {
         "date_created": date,
         "description": description,
@@ -136,35 +148,53 @@ def write_gz_json(path, data):
             gz.write(raw)
 
 
-def build(history=None):
-    history = history or load_history()
-    os.makedirs(API, exist_ok=True)
-    packages = [listing(name, entry) for name, entry in sorted(history["mods"].items(), key=lambda kv: kv[0].lower())]
+def game_of(entry):
+    return entry.get("game", DEFAULT_GAME)
+
+
+def build_game(history, game):
+    """One game's list: api/v1/ for Lethal Company (where older apps look), api/v1/<game>/ for the others."""
+    folder = API if game == DEFAULT_GAME else os.path.join(API, game)
+    url = SITE + "api/v1/" + ("" if game == DEFAULT_GAME else game + "/")
+    os.makedirs(folder, exist_ok=True)
+    mods = [(n, e) for n, e in history["mods"].items() if game_of(e) == game]
+    packages = [listing(name, entry) for name, entry in sorted(mods, key=lambda kv: kv[0].lower())]
     chunk = gz_bytes(packages)
     chunk_name = f"packages-{hashlib.sha256(chunk).hexdigest()[:12]}.json.gz"
-    with open(os.path.join(API, chunk_name), "wb") as f:
+    with open(os.path.join(folder, chunk_name), "wb") as f:
         f.write(chunk)
-    # Older app versions (1.0.0-1.0.6) still read this fixed name.
-    with open(os.path.join(API, "packages-0.json.gz"), "wb") as f:
-        f.write(chunk)
-    write_gz_json(os.path.join(API, "package-listing-index.gz"), [SITE + "api/v1/" + chunk_name])
+    if game == DEFAULT_GAME:
+        # Older app versions (1.0.0-1.0.6) still read this fixed name.
+        with open(os.path.join(folder, "packages-0.json.gz"), "wb") as f:
+            f.write(chunk)
+    write_gz_json(os.path.join(folder, "package-listing-index.gz"), [url + chunk_name])
 
+    recent_file = os.path.join(folder, "chunks.json")
     recent = []
-    if os.path.exists(RECENT_CHUNKS):
-        with open(RECENT_CHUNKS, encoding="utf-8") as f:
+    if os.path.exists(recent_file):
+        with open(recent_file, encoding="utf-8") as f:
             recent = json.load(f)
     recent = [chunk_name] + [c for c in recent if c != chunk_name]
     recent = recent[:KEEP_CHUNKS]
-    with open(RECENT_CHUNKS, "w", encoding="utf-8", newline="\n") as f:
+    with open(recent_file, "w", encoding="utf-8", newline="\n") as f:
         json.dump(recent, f, indent=2)
         f.write("\n")
-    for old in glob.glob(os.path.join(API, "packages-*.json.gz")):
+    for old in glob.glob(os.path.join(folder, "packages-*.json.gz")):
         base = os.path.basename(old)
         if base != "packages-0.json.gz" and base not in recent:
             os.remove(old)
-    with open(os.path.join(API, "categories.json"), "w", encoding="utf-8", newline="\n") as f:
+    with open(os.path.join(folder, "categories.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"results": []}, f)
         f.write("\n")
+    return packages
+
+
+def build(history=None):
+    history = history or load_history()
+    os.makedirs(API, exist_ok=True)
+    packages = []
+    for game in GAMES:
+        packages += build_game(history, game)
     return packages
 
 
