@@ -212,6 +212,27 @@
       "readme": "mods/SafeQuit/README.md",
       "changelog": "mods/SafeQuit/CHANGELOG.md",
       "notes": null
+    },
+    {
+      "id": "Unique_Potions",
+      "name": "Unique Potions",
+      "game": "repo",
+      "author": "SleepyMiles",
+      "version": "0.7.5",
+      "description": "Unofficial fix of Yuckers' Unique Potions for the current R.E.P.O. version. Works with REPO Alchemy.",
+      "dependencies": [
+        "Zehs-REPOLib-2.0.1",
+        "Lunoid-REPO_Alchemy-1.0.0"
+      ],
+      "website": "https://thunderstore.io/c/repo/p/Yuckers/Unique_Potions/",
+      "download": "https://github.com/SleepyMiles/miles-lc-mods/releases/download/Unique_Potions-0.7.5/Unique_Potions-0.7.5.zip",
+      "size": 4931816,
+      "sha256": "d8080b28fc4d49f8610ec2c2ac6bf9d5c044ef7c4e0decc2171d0ad5f1b4dd80",
+      "updated": "2026-12-18",
+      "icon": "mods/Unique_Potions/icon.png",
+      "readme": "mods/Unique_Potions/README.md",
+      "changelog": "mods/Unique_Potions/CHANGELOG.md",
+      "notes": null
     }
   ]
 }

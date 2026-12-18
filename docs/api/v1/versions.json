@@ -213,6 +213,22 @@
         }
       }
     },
+    "Unique_Potions": {
+      "date_created": "2026-12-18T18:28:12Z",
+      "game": "repo",
+      "versions": {
+        "0.7.5": {
+          "date_created": "2026-12-18T18:28:12Z",
+          "dependencies": [
+            "Zehs-REPOLib-2.0.1",
+            "Lunoid-REPO_Alchemy-1.0.0"
+          ],
+          "description": "Unofficial fix of Yuckers' Unique Potions for the current R.E.P.O. version. Works with REPO Alchemy.",
+          "file_size": 4931816,
+          "website_url": "https://thunderstore.io/c/repo/p/Yuckers/Unique_Potions/"
+        }
+      }
+    },
     "loaforcsSoundAPI_LethalCompany": {
       "date_created": "2026-11-09T09:28:49Z",
       "versions": {
